@@ -1,0 +1,308 @@
+<Window x:Class="ArcheAgeAdminPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ArcheAge Admin Panel" Height="680" Width="1060"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown">
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#1E2430"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#343E52"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <Setter Property="Background" Value="#1E2430"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#343E52"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style x:Key="GoldBtn" TargetType="Button">
+            <Setter Property="Background" Value="#D4AF37"/>
+            <Setter Property="Foreground" Value="#11151C"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="DarkBtn" TargetType="Button">
+            <Setter Property="Background" Value="#2A3447"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="RedBtn" TargetType="Button">
+            <Setter Property="Background" Value="#8B2635"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="14" BorderBrush="#2E3748" BorderThickness="1">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#12161F" Offset="0.0"/>
+                <GradientStop Color="#1A2232" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="36"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя шапка -->
+            <Border Grid.Row="0" Background="#0D1017" CornerRadius="14,14,0,0" Padding="20,0">
+                <Grid>
+                    <TextBlock Text="ARCHEAGE // ADMIN PANEL (aa_login + aa_game)" Foreground="#D4AF37" FontWeight="Bold"
+                               FontSize="14" VerticalAlignment="Center"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <ComboBox x:Name="UiLangCombo" Width="62" Height="26" SelectedIndex="0" Margin="0,0,14,0"
+                                  SelectionChanged="UiLangCombo_SelectionChanged">
+                            <ComboBoxItem Content="RU"/>
+                            <ComboBoxItem Content="EN"/>
+                        </ComboBox>
+                        <Button Content="—" Width="30" Height="28" Background="Transparent" Foreground="#A0AABF"
+                                BorderThickness="0" Cursor="Hand" Click="Minimize_Click"/>
+                        <Button Content="✕" Width="30" Height="28" Background="Transparent" Foreground="#E05252"
+                                BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Вкладки -->
+            <TabControl x:Name="MainTabs" Grid.Row="1" Margin="16,12" Background="Transparent" BorderThickness="0">
+                <!-- ВКЛАДКА 1: ПОДКЛЮЧЕНИЕ -->
+                <TabItem x:Name="TabConn" Header="Подключение MySQL">
+                    <Border Background="#161B26" CornerRadius="10" Padding="20" BorderBrush="#262F40" BorderThickness="1" Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.1*"/>
+                                <ColumnDefinition Width="24"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock x:Name="ConnHeader" Text="ПАРАМЕТРЫ MYSQL СЕРВЕРА" Foreground="#D4AF37" FontWeight="Bold" FontSize="13" Margin="0,0,0,12"/>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock x:Name="LblHost" Text="Хост MySQL" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="DbHostBox" Text="127.0.0.1"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock x:Name="LblPort" Text="Порт" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="DbPortBox" Text="3306"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock x:Name="LblUser" Text="Пользователь БД" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="DbUserBox" Text="root"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock x:Name="LblPass" Text="Пароль БД" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <PasswordBox x:Name="DbPassBox"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock x:Name="LblLoginDb" Text="База аккаунтов" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="LoginDbBox" Text="aa_login"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock x:Name="LblGameDb" Text="База мира" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="GameDbBox" Text="aa_game"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnTestConn" Content="Проверить и сохранить" Style="{StaticResource GoldBtn}" Click="TestConn_Click"/>
+                                    <Button x:Name="BtnLoadAll" Content="Загрузить все таблицы" Style="{StaticResource DarkBtn}" Margin="10,0,0,0" Click="LoadAll_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="MapHeader" Text="НАСТРОЙКА ТАБЛИЦ И ШИФРОВАНИЯ" Foreground="#D4AF37" FontWeight="Bold" FontSize="13" Margin="0,0,0,12"/>
+
+                                <TextBlock x:Name="LblHashType" Text="Формат паролей аккаунтов" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                <ComboBox x:Name="HashTypeCombo" Height="30" SelectedIndex="2" Margin="0,0,0,8">
+                                    <ComboBoxItem Content="PLAIN"/>
+                                    <ComboBoxItem Content="MD5"/>
+                                    <ComboBoxItem Content="SHA256"/>
+                                </ComboBox>
+
+                                <TextBlock x:Name="LblAccTable" Text="Таблица аккаунтов (в aa_login)" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                <TextBox x:Name="AccTableBox" Text="accounts" Margin="0,0,0,8"/>
+
+                                <TextBlock x:Name="LblCharTable" Text="Таблица персонажей (в aa_game)" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                <TextBox x:Name="CharTableBox" Text="characters" Margin="0,0,0,8"/>
+
+                                <TextBlock x:Name="LblSpawnTable" Text="Таблица спавнов (в aa_game)" Foreground="#A0AABF" FontSize="12" Margin="0,0,0,3"/>
+                                <TextBox x:Name="SpawnTableBox" Text="spawns"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- ВКЛАДКА 2: АККАУНТЫ (aa_login) -->
+                <TabItem x:Name="TabAccounts" Header="Аккаунты (aa_login)">
+                    <Border Background="#161B26" CornerRadius="10" Padding="15" BorderBrush="#262F40" BorderThickness="1" Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBox x:Name="AccSearchBox" Width="220" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnRefreshAcc" Content="Обновить / Поиск" Style="{StaticResource DarkBtn}" Click="RefreshAccounts_Click"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="AccountsGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="False"
+                                      Background="#1E2430" Foreground="Black" BorderBrush="#343E52" Margin="0,0,0,10"/>
+
+                            <Border Grid.Row="2" Background="#1E2533" CornerRadius="6" Padding="10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="LblNewLogin" Text="Логин:" Foreground="#A0AABF" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="NewAccLoginBox" Width="140" Margin="0,0,10,0"/>
+                                    <TextBlock x:Name="LblNewPass" Text="Пароль:" Foreground="#A0AABF" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="NewAccPassBox" Width="140" Margin="0,0,10,0"/>
+                                    <TextBlock x:Name="LblNewAccess" Text="GM уровень:" Foreground="#A0AABF" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBox x:Name="NewAccAccessBox" Text="0" Width="50" Margin="0,0,12,0"/>
+                                    <Button x:Name="BtnCreateAcc" Content="Создать аккаунт" Style="{StaticResource GoldBtn}" Click="CreateAccount_Click"/>
+                                    <Button x:Name="BtnSaveAccGrid" Content="Сохранить изменения таблицы" Style="{StaticResource DarkBtn}" Margin="10,0,0,0" Click="SaveAccountsGrid_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- ВКЛАДКА 3: ПЕРСОНАЖИ (aa_game) -->
+                <TabItem x:Name="TabChars" Header="Персонажи (aa_game)">
+                    <Border Background="#161B26" CornerRadius="10" Padding="15" BorderBrush="#262F40" BorderThickness="1" Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBox x:Name="CharSearchBox" Width="220" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnRefreshChar" Content="Обновить / Поиск" Style="{StaticResource DarkBtn}" Click="RefreshChars_Click"/>
+                                <Button x:Name="BtnSaveCharGrid" Content="Сохранить изменения таблицы" Style="{StaticResource GoldBtn}" Margin="10,0,0,0" Click="SaveCharsGrid_Click"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="CharsGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="False"
+                                      Background="#1E2430" Foreground="Black" BorderBrush="#343E52" Margin="0,0,0,10"/>
+
+                            <TextBlock x:Name="CharHintText" Grid.Row="2"
+                                       Text="Редактируйте уровень, золото, очки работы или координаты (X, Y, Z) прямо в таблице и нажмите «Сохранить изменения таблицы»."
+                                       Foreground="#9AA5B8" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- ВКЛАДКА 4: СПАВНЫ NPC И ОБЪЕКТОВ (aa_game) -->
+                <TabItem x:Name="TabSpawns" Header="Спавны NPC / Объекты">
+                    <Border Background="#161B26" CornerRadius="10" Padding="15" BorderBrush="#262F40" BorderThickness="1" Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                <TextBox x:Name="SpawnSearchBox" Width="220" Margin="0,0,8,0"/>
+                                <Button x:Name="BtnRefreshSpawns" Content="Загрузить спавны" Style="{StaticResource DarkBtn}" Click="RefreshSpawns_Click"/>
+                                <Button x:Name="BtnSaveSpawns" Content="Сохранить правки спавнов" Style="{StaticResource GoldBtn}" Margin="10,0,0,0" Click="SaveSpawnsGrid_Click"/>
+                                <Button x:Name="BtnDeleteSpawn" Content="Удалить выбранную строку" Style="{StaticResource RedBtn}" Margin="10,0,0,0" Click="DeleteSelectedSpawn_Click"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="SpawnsGrid" Grid.Row="1" AutoGenerateColumns="True" IsReadOnly="False"
+                                      Background="#1E2430" Foreground="Black" BorderBrush="#343E52" Margin="0,0,0,10"/>
+
+                            <TextBlock x:Name="SpawnHintText" Grid.Row="2"
+                                       Text="Вы можете менять координаты X, Y, Z, поворот, ID шаблона NPC/объекта или добавлять новые строки внизу таблицы."
+                                       Foreground="#9AA5B8" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- ВКЛАДКА 5: ПРЯМОЙ SQL -->
+                <TabItem x:Name="TabSql" Header="SQL Консоль">
+                    <Border Background="#161B26" CornerRadius="10" Padding="15" BorderBrush="#262F40" BorderThickness="1" Margin="0,6,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="110"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock x:Name="LblTargetDb" Text="Целевая база:" Foreground="#A0AABF" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="SqlTargetDbCombo" Width="140" SelectedIndex="1">
+                                    <ComboBoxItem Content="aa_login"/>
+                                    <ComboBoxItem Content="aa_game"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <TextBox x:Name="SqlQueryBox" Grid.Row="1" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                     FontFamily="Consolas" FontSize="13" Text="SELECT * FROM spawns LIMIT 100;"/>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,8">
+                                <Button x:Name="BtnRunSql" Content="Выполнить SQL" Style="{StaticResource GoldBtn}" Click="RunSql_Click"/>
+                            </StackPanel>
+
+                            <DataGrid x:Name="SqlResultGrid" Grid.Row="3" AutoGenerateColumns="True" IsReadOnly="True"
+                                      Background="#1E2430" Foreground="Black" BorderBrush="#343E52"/>
+                        </Grid>
+                    </Border>
+                </TabItem>
+            </TabControl>
+
+            <!-- Нижняя строка статуса -->
+            <Border Grid.Row="2" Background="#0D1017" CornerRadius="0,0,14,14" Padding="20,0">
+                <TextBlock x:Name="StatusText" Text="Готов к работе. Настройте подключение к MySQL."
+                           Foreground="#4ADE80" FontSize="12" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
